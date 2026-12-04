@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, MapPin, Copy, ImagePlus, LocateFixed, Map as MapIcon, Search, Send, Trash2, AlertTriangle, SearchX, PencilLine } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, MapPin, Copy, ImagePlus, LocateFixed, Map as MapIcon, Search, Send, Trash2, AlertTriangle, SearchX, PencilLine, Mail, Loader2 } from 'lucide-react'
 import { useData } from '../store/DataContext'
 import Button from '../components/ui/Button'
 import Field from '../components/ui/Field'
@@ -17,6 +17,7 @@ import { fmtCoord, fmtDate, fmtNumber } from '../lib/format'
 import { compressImage } from '../lib/image'
 import { playChime } from '../lib/sound'
 import { loadProvinces, provinceAt } from '../lib/geo'
+import { sendReportToTeam } from '../lib/notify'
 
 const MY_REPORTS = 'titikair:laporan-saya'
 const STEPS = ['Lokasi', 'Kondisi air', 'Cerita dan kirim']
@@ -237,19 +238,20 @@ function ReportForm({ onDone }) {
     setSubmitting(true)
     setSubmitError('')
     try {
-      const id = await submitReport({
+      const payload = {
         ...f,
         primaryProblem: deriveProblem(f.assessment),
         primaryCause: f.primaryCause || 'unknown',
         video: null,
         assessment: fullAssessment,
-      })
+      }
+      const id = await submitReport(payload)
       try {
         const mine = JSON.parse(localStorage.getItem(MY_REPORTS) || '[]')
         localStorage.setItem(MY_REPORTS, JSON.stringify([id, ...mine.filter((x) => x !== id)].slice(0, 10)))
       } catch { /* abaikan */ }
       playChime()
-      onDone(id)
+      onDone(id, { ...payload, id, severity: assess(fullAssessment).level })
     } catch {
       setSubmitError('Laporan belum terkirim karena penyimpanan browser penuh. Hapus satu atau dua foto lalu kirim lagi.')
     } finally {
@@ -376,7 +378,7 @@ function ReportForm({ onDone }) {
               <div>
                 <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
                   <input type="checkbox" className="mt-1 h-4 w-4 shrink-0" checked={f.consent} onChange={(e) => set({ consent: e.target.checked })} aria-invalid={errors.consent ? 'true' : undefined} />
-                  <span>Informasi ini sesuai dengan yang saya ketahui, dan saya setuju lokasi, cerita, serta foto ditampilkan di peta publik. Kontak saya hanya dilihat admin.</span>
+                  <span>Informasi ini sesuai dengan yang saya ketahui. Saya setuju lokasi, cerita, dan foto ditampilkan di peta publik, dan laporan beserta kontak saya dikirim ke email tim TitikAir untuk ditinjau. Kontak tidak ditampilkan di peta.</span>
                 </label>
                 {errors.consent && <p className="mt-1.5 pl-7 text-xs font-medium text-danger">{errors.consent}</p>}
               </div>
@@ -421,7 +423,7 @@ function ReportForm({ onDone }) {
   )
 }
 
-function Success({ id, onAnother }) {
+function Success({ id, onAnother, emailState, onRetryEmail }) {
   const { locations } = useData()
   const r = locations.find((x) => x.id === id)
   const [copied, setCopied] = useState(false)
@@ -450,6 +452,12 @@ function Success({ id, onAnother }) {
         </div>
 
         <StatusNote record={r} className="mt-6" />
+
+        <p className={`mt-3 flex items-start gap-2 text-sm ${emailState === 'failed' ? 'text-[#7A5310]' : 'text-ink-soft'}`} aria-live="polite">
+          {emailState === 'sending' && <><Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin" aria-hidden />Mengirim salinan laporan ke tim TitikAir…</>}
+          {emailState === 'sent' && <><Mail className="mt-0.5 h-4 w-4 shrink-0 text-sev-low" aria-hidden />Salinan laporan, termasuk foto, sudah dikirim ke email tim TitikAir untuk ditinjau.</>}
+          {emailState === 'failed' && <><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span>Salinan belum terkirim ke email tim (periksa koneksi). Laporan tetap tersimpan di perangkat ini. <button type="button" onClick={onRetryEmail} className="font-medium underline underline-offset-2">Kirim ulang</button></span></>}
+        </p>
 
         <div className="mt-7 flex flex-wrap gap-2">
           <Button to={`/lapor?tab=lacak&id=${id}`} icon={Search}>Lacak laporan ini</Button>
@@ -547,6 +555,14 @@ export default function ReportPage() {
   const [params, setParams] = useSearchParams()
   const tab = params.get('tab') === 'lacak' ? 'lacak' : 'lapor'
   const [doneId, setDoneId] = useState(null)
+  const [emailState, setEmailState] = useState('idle')
+  const lastRecord = useRef(null)
+  const sendEmail = async (record) => {
+    lastRecord.current = record
+    setEmailState('sending')
+    setEmailState(await sendReportToTeam(record))
+  }
+  const onDone = (id, record) => { setDoneId(id); sendEmail(record) }
   const [formKey, setFormKey] = useState(0)
   return (
     <>
@@ -566,9 +582,9 @@ export default function ReportPage() {
       {tab === 'lacak' ? (
         <Tracker key={params.get('id') || 'x'} initialId={params.get('id') || ''} />
       ) : doneId ? (
-        <Success id={doneId} onAnother={() => { setDoneId(null); setFormKey((k) => k + 1) }} />
+        <Success id={doneId} emailState={emailState} onRetryEmail={() => lastRecord.current && sendEmail(lastRecord.current)} onAnother={() => { setDoneId(null); setEmailState('idle'); setFormKey((k) => k + 1) }} />
       ) : (
-        <ReportForm key={formKey} onDone={setDoneId} />
+        <ReportForm key={formKey} onDone={onDone} />
       )}
     </div>
     </>

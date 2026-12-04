@@ -281,12 +281,20 @@ ok('Lapor: ringkasan menampilkan lokasi', await page.isVisible('text=Desa Uji Co
 ok('Lapor: tidak ada unggah video tiruan', !(await page.$('text=Pilih video')))
 await page.check('text=Informasi ini sesuai >> xpath=..//input')
 await page.screenshot({ path: `${SHOTS}/04-report-confirm.png`, fullPage: true })
+// Kiriman ke Netlify Forms: di lokal disimulasikan (server pratinjau tidak menerima POST).
+let formBody = ''
+const isFormPost = (req) => req.method() === 'POST' && new URL(req.url()).pathname === '/'
+if (!process.env.ALLOW_NETWORK) await page.route((u) => u.pathname === '/', (route) => (isFormPost(route.request()) ? (formBody = route.request().postDataBuffer()?.toString('latin1') || '', route.fulfill({ status: 200, body: 'ok' })) : route.continue()))
 await page.click('button:has-text("Kirim laporan")')
 ok('Lapor: status memuat tampil', await page.isVisible('text=Mengirim laporan').catch(() => false))
 await page.waitForSelector('text=Laporan terkirim', { timeout: 5000 })
 const newId = (await page.textContent('.serif-num.text-aqua')).trim()
 ok('Lapor: nomor laporan unik TA-033', newId === 'TA-033', newId)
 ok('Lapor: status awal Menunggu dengan penjelasan langkah berikutnya', await page.isVisible('text=belum diperiksa admin') && await page.isVisible('text=Berikutnya:'))
+if (!process.env.ALLOW_NETWORK) {
+  await page.waitForSelector('text=sudah dikirim ke email tim', { timeout: 8000 })
+  ok('Email: laporan dikirim ke form Netlify "laporan" dengan foto', formBody.includes('name="form-name"') && formBody.includes('laporan') && formBody.includes('Desa Uji Coba Watu') && formBody.includes('name="foto_1"'))
+}
 await page.screenshot({ path: `${SHOTS}/05-report-success.png`, fullPage: true })
 await page.click('a:has-text("Lacak laporan ini")')
 await page.waitForSelector('#lacak-judul')

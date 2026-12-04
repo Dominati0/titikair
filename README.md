@@ -56,6 +56,7 @@ TitikAir mengubah cerita warga menjadi titik data yang dapat diverifikasi dan di
 - **Pelaporan warga 3 langkah** dengan validasi, peringatan bila titik berada di laut, pengisian provinsi otomatis dari batas wilayah, unggah foto (dikompres di browser), dan halaman konfirmasi berisi nomor laporan.
 - **Peta krisis interaktif**: penanda menurut tingkat keparahan atau status, pengelompokan (klaster), batas 34 provinsi, mode kepadatan laporan per provinsi, filter kawasan/provinsi/kabupaten/status/tingkat/sumber/kualitas/jarak/penyebab, pencarian dengan saran, skala dan koordinat kursor.
 - **Detail laporan**: arti status dan langkah berikutnya, cerita warga, riwayat status bertanggal, rincian penilaian, rekomendasi, kartu cerita yang bisa diunduh.
+- **Laporan diteruskan ke email tim** lewat Netlify Forms (beserta foto dan tautan Google Maps); halaman konfirmasi menampilkan apakah salinan terkirim, dengan tombol kirim ulang.
 - **Pelacakan laporan** dengan nomor `TA-xxx`; daftar laporan yang dikirim dari perangkat yang sama.
 - **Dasbor admin**: antrean verifikasi, tinjau/verifikasi/tolak dengan alasan, kelola lokasi dan inisiatif, atur ulang data demo.
 - **Statistik**: linimasa laporan, peta dampak, sebaran tingkat, peringkat provinsi, penyebab, status, tren bulanan; setiap grafik punya tampilan tabel.
@@ -109,6 +110,9 @@ flowchart LR
     GEO["geo/provinsi.json<br/>batas 34 provinsi"]
   end
   ESRI["Esri tile services<br/>peta dasar + label"]
+  FORMS["Netlify Forms<br/>form 'laporan'"]
+  MAIL["Email tim TitikAir"]
+  UI -- "laporan baru (multipart)" --> FORMS -- "notifikasi" --> MAIL
   APP --> UI
   GEO --> UI
   ESRI --> UI
@@ -185,6 +189,16 @@ npx netlify-cli deploy --prod --dir dist --site <nama-situs>
 
 `public/_headers` menambahkan header keamanan dasar pada kedua opsi.
 
+### Meneruskan laporan ke email
+
+Setiap laporan baru dikirim ke form Netlify bernama `laporan` (dideklarasikan statis di `index.html`, dikirim oleh `src/lib/notify.js`). Alamat email **tidak** ada di kode; diatur di dasbor Netlify:
+
+1. Netlify → situs → **Forms** → *Enable form detection* (sekali saja), lalu deploy ulang.
+2. **Site configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**.
+3. Isi alamat email tim, pilih form `laporan`, simpan.
+
+Paket gratis Netlify menerima 100 kiriman form per bulan. Di luar Netlify (mis. `npm run dev`), kiriman gagal dan aplikasi menampilkan "belum terkirim"; laporan tetap tersimpan lokal.
+
 ## Pengujian dan pemeriksaan
 
 ```bash
@@ -230,7 +244,7 @@ BASE_URL=https://titikair.netlify.app ALLOW_NETWORK=1 npm run test:e2e
 
 ## Keterbatasan
 
-- Data tersimpan di `localStorage`; tidak ada sinkronisasi antarperangkat.
+- Data tersimpan di `localStorage`; tidak ada sinkronisasi antarperangkat. Salinan tiap laporan baru dikirim ke email tim lewat Netlify Forms, tetapi perubahan status oleh admin tidak kembali ke pelapor.
 - Autentikasi admin adalah demo.
 - Unggah video belum didukung (butuh penyimpanan server).
 - Peta dasar dan foto Unsplash membutuhkan internet; tanpa internet, penanda, filter, dan detail tetap berfungsi.

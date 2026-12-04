@@ -15,6 +15,16 @@
     <title>TitikAir: peta laporan air bersih Indonesia</title>
   </head>
   <body>
+        <!-- Deklarasi statis untuk Netlify Forms: dibaca saat deploy agar kiriman dari aplikasi
+         (src/lib/notify.js) diterima dan diteruskan ke email notifikasi. Tidak terlihat. -->
+    <form name="laporan" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input name="bot-field" /><input name="nomor_laporan" /><input name="nama_lokasi" /><input name="kabupaten_kota" />
+      <input name="provinsi" /><input name="koordinat" /><input name="peta_google" /><input name="sumber_air" />
+      <input name="warga_terdampak" /><input name="masalah_utama" /><input name="penyebab" /><input name="tingkat_indikatif" />
+      <textarea name="penilaian"></textarea><textarea name="cerita"></textarea><input name="kontak_pelapor" />
+      <input name="jumlah_foto" /><input name="dikirim" />
+      <input type="file" name="foto_1" /><input type="file" name="foto_2" /><input type="file" name="foto_3" /><input type="file" name="foto_4" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
