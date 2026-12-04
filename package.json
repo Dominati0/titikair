@@ -1,0 +1,44 @@
+{
+  "name": "titikair",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "test:e2e": "node tests/e2e.mjs",
+    "check:data": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.0",
+    "playwright": "^1.65.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "topojson-client": "^3.1.0",
+    "vite": "^6.0.7",
+    "world-atlas": "^2.0.2"
+  },
+  "description": "Platform pelaporan dan pemetaan kekurangan air bersih di Indonesia (prototipe hackathon, data simulasi).",
+  "engines": {
+    "node": ">=20"
+  }
+}

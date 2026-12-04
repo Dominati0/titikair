@@ -1,0 +1,27 @@
+# Dependensi dan hasil build
+node_modules/
+dist/
+*.local
+
+# Hasil uji
+tests/output/
+
+# Lingkungan dan rahasia (jangan pernah di-commit)
+.env
+.env.*
+!.env.example
+
+# Log dan cache
+npm-debug.log*
+.eslintcache
+.vite/
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Netlify CLI
+.netlify/
