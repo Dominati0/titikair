@@ -1,0 +1,183 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tema utama: kertas ivory, teks arang, aksen hijau hutan. */
+  :root {
+    color-scheme: light;
+    --canvas: 245 242 233;   /* #F5F2E9 ivory */
+    --surface: 251 249 244;  /* #FBF9F4 */
+    --raised: 236 231 219;   /* #ECE7DB */
+    --ink: 37 40 36;         /* #252824 arang */
+    --ink-soft: 79 83 75;
+    --ink-faint: 98 102 91;
+    --line: 37 40 36;
+    --link: 32 59 50;
+    --accent: 32 59 50;      /* #203B32 hutan */
+    --accent-soft: 46 82 68;
+    --accent-2: 120 134 107; /* #78866B zaitun */
+    --onaccent: 245 242 233;
+  }
+  /* Pita hijau hutan: cerita, ajakan, footer. Aksen berubah menjadi pasir. */
+  .theme-deep {
+    color-scheme: dark;
+    --canvas: 32 59 50;      /* #203B32 */
+    --surface: 40 70 59;
+    --raised: 50 84 71;
+    --ink: 245 242 233;
+    --ink-soft: 216 211 197;
+    --ink-faint: 176 180 163;
+    --line: 245 242 233;
+    --link: 222 215 200;
+    --accent: 222 215 200;   /* #DED7C8 pasir */
+    --accent-soft: 245 242 233;
+    --accent-2: 181 191 163;
+    --onaccent: 37 40 36;
+    color: rgb(var(--ink));
+  }
+  /* Pita pasir untuk jeda antarbagian. */
+  .theme-light {
+    --canvas: 236 231 219;
+    --surface: 251 249 244;
+    --raised: 245 242 233;
+    color: rgb(var(--ink));
+  }
+  html { -webkit-text-size-adjust: 100%; background: #F5F2E9; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  h1, h2 { @apply font-serif font-normal text-ink; letter-spacing: -0.015em; }
+  h3, h4 { @apply text-ink; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: #DED7C8; color: #252824; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .label { @apply text-xs font-medium text-ink-soft; }
+  .field {
+    @apply w-full rounded border border-line bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint
+      transition-colors hover:border-ink/25 focus:border-aqua focus:outline-none focus:ring-2 focus:ring-aqua/20;
+  }
+  .theme-light .field { @apply bg-white; }
+  .field[aria-invalid='true'] { @apply border-sev-high/70 focus:ring-sev-high/20; }
+  select.field { @apply appearance-none bg-no-repeat pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236E7267' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-position: right .7rem center; }
+  select.field option { background: #FFFFFF; color: #252824; }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/[.03] px-3 py-1.5 text-xs font-medium text-ink-soft
+      transition-colors hover:border-ink/25 hover:text-ink;
+  }
+  .chip[aria-pressed='true'] { @apply border-aqua bg-aqua text-onaccent; }
+  .prose-ta p { @apply mb-5 text-[1.0625rem] leading-[1.8] text-ink-soft; }
+  .prose-ta h3 { @apply mb-3 mt-8 text-xl font-semibold; }
+  /* Label bagian kecil berhuruf kapital dengan garis pendek, gaya editorial */
+  .eyebrow { @apply inline-flex items-center gap-3 text-[0.75rem] font-medium uppercase tracking-[0.14em] text-ink-soft; }
+  .eyebrow::after { content: ''; width: 2.5rem; height: 1px; background: currentColor; opacity: .5; }
+  .serif-num { @apply font-serif tnum; font-variant-numeric: lining-nums tabular-nums; }
+  .card { @apply rounded-md border border-line bg-ivory; }
+  .gridlines { background-image: linear-gradient(rgb(var(--line) / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line) / .05) 1px, transparent 1px); background-size: 64px 64px; }
+  input[type='checkbox'], input[type='radio'] { accent-color: #203B32; }
+}
+
+/* 1. Tekstur grain halus di seluruh layar */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 2500; pointer-events: none; opacity: .028; transform: translateZ(0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 2. Scrollbar tipis */
+* { scrollbar-width: thin; scrollbar-color: rgba(37,40,36,.18) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(37,40,36,.16); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(32,59,50,.55); border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* 3. Kartu: tanpa efek sorotan, cukup garis tepi yang menebal saat disorot */
+.card, .spot { position: relative; }
+/* 5. Pantulan cahaya air di hero: gambar noise statis yang sudah diburamkan di dalam SVG,
+   digeser pelan dengan transform saja (murah, dikerjakan GPU, tanpa filter/blend saat animasi). */
+.ta-caustics { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .5;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 60%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 60%, #000 20%, transparent 75%); }
+.ta-caustics::before { content: ''; position: absolute; inset: -20%; will-change: transform; opacity: .18;
+  background-size: 640px 640px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='.005 .009' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .78 0 0 0 0 .95 0 0 0 -7 2.1'/%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  transform: translate3d(-4%, -3%, 0); }
+
+/* Hero: satu gerakan pelan yang disengaja saat halaman dibuka */
+@keyframes ta-kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+.ta-kenburns { animation: ta-kenburns 14s cubic-bezier(.2,.6,.2,1) both; }
+@keyframes ta-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.ta-rise { animation: ta-rise .9s cubic-bezier(.2,.8,.2,1) both; }
+.ta-glass { background: rgb(var(--surface) / .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgb(var(--line) / .12); }
+.ta-zoom img { transition: transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .7s; }
+.ta-zoom:hover img { transform: scale(1.05); }
+.leaflet-dark .leaflet-container { background: #0E1F22; }
+.leaflet-dark .leaflet-control-attribution { background: rgba(14, 31, 34, 0.8) !important; color: #9CBBA6; }
+.leaflet-dark .leaflet-control-attribution a { color: #9DDDD0; }
+
+/* Indikator tetes air: gelombang bergeser pelan secara horizontal */
+@keyframes ta-wave { from { translate: 0 0; } to { translate: 32px 0; } }
+.ta-wave path { animation: ta-wave 3.2s linear infinite; }
+.ta-paused .ta-wave path { animation-play-state: paused; }
+.ta-wave { transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+/* Titik muncul seperti tetesan jatuh: membesar lalu riak meluas sekali */
+@keyframes ta-appear { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes ta-ripple { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(4); opacity: 0; } }
+.ta-appear { transform-box: fill-box; transform-origin: center; animation: ta-appear .55s cubic-bezier(.2,.8,.2,1) both; }
+.ta-ripple { transform-box: fill-box; transform-origin: center; animation: ta-ripple 1.1s cubic-bezier(.2,.6,.2,1) both; pointer-events: none; }
+
+/* Muncul saat digulir */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+/* Garis transisi halaman */
+@keyframes ta-route { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.ta-route-line { animation: ta-route .9s cubic-bezier(.65,0,.35,1) both; }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; } .ta-route-line { display: none; } }
+
+/* Transisi peta hero → peta interaktif */
+::view-transition-group(ta-map) { animation-duration: .8s; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+::view-transition-old(ta-map) { animation: ta-vt-out .5s ease both; }
+::view-transition-new(ta-map) { animation: ta-vt-in .8s cubic-bezier(.2,.8,.2,1) both; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+@keyframes ta-vt-out { to { opacity: 0; filter: blur(6px); } }
+@keyframes ta-vt-in { from { opacity: 0; filter: blur(8px); } }
+
+/* Lencana "Powered by Netlify" (iframe yang disisipkan Netlify): dipindah ke kiri bawah agar
+   tidak menutupi tombol, panel detail peta, atau indikator tetes gulir. Di HP dinaikkan
+   tepat di atas navigasi bawah. */
+#nl-badge-frame { left: 12px !important; right: auto !important; top: auto !important; bottom: 12px !important; }
+@media (max-width: 1023px) { #nl-badge-frame { bottom: calc(72px + env(safe-area-inset-bottom)) !important; } }
+
+/* Leaflet */
+.leaflet-container { font-family: inherit; background: #ECE8DE; }
+.leaflet-control-attribution { font-size: 10px; background: rgba(255, 255, 255, 0.85) !important; color: #5E6258; }
+.leaflet-control-attribution a { color: #203B32; }
+.leaflet-control-zoom a { background: #FFFFFF; color: #252824; border-color: rgba(37,40,36,.12) !important; }
+/* Lapisan relief medan dicampur lembut di atas peta dasar gelap */
+.ta-relief img { opacity: .5; }
+.ta-labels { opacity: .9; }
+/* Peta dasar abu-abu Esri diberi rona biru muda tipis; versi gelap tetap biru tua */
+.ta-tint img { filter: brightness(.82) sepia(1) hue-rotate(70deg) saturate(.55); }
+.ta-tint-light img { filter: sepia(.32) saturate(.95) brightness(1.01); }
+@keyframes ta-ping { 0% { transform: scale(.6); opacity: .7; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
+.ta-ping { transform-box: fill-box; transform-origin: center; animation: ta-ping 2.6s cubic-bezier(.2,.6,.2,1) infinite; }
+.ta-marker { background: none; border: none; }
+.ta-marker:focus-visible { outline: none; }
+.ta-marker:focus-visible svg { outline: 2px solid #203B32; outline-offset: 2px; border-radius: 999px; }
+.ta-marker svg { transition: transform .18s cubic-bezier(.2,.8,.2,1); transform-origin: 50% 50%; }
+.ta-marker:hover svg { transform: scale(1.12); }
+.ta-pulse { animation: ta-pulse 1.8s ease-out infinite; transform-origin: center; }
+@keyframes ta-pulse { 0% { opacity: .55; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Tooltip provinsi dan skala peta, selaras dengan tema */
+.leaflet-tooltip.ta-tip { background: #FBF9F4; color: #252824; border: 1px solid rgba(37,40,36,.15); border-radius: 4px; box-shadow: 0 6px 18px -10px rgba(37,40,36,.35); font: 500 12px/1.45 'DM Sans Variable', sans-serif; padding: 6px 9px; }
+.leaflet-tooltip.ta-tip strong { font-weight: 600; }
+.leaflet-tooltip-top.ta-tip::before { border-top-color: #FBF9F4; }
+.leaflet-control-scale-line { background: rgba(251,249,244,.85); border-color: #4F534B; color: #252824; font: 500 10px 'DM Sans Variable', sans-serif; }
+.leaflet-interactive:focus { outline: none; }
