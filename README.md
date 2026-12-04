@@ -192,6 +192,9 @@ npm run lint         # ESLint, harus bersih
 npm run check:data   # konsistensi data simulasi: tingkat vs penilaian, urutan riwayat, tanggal, relasi inisiatif
 npm run build && npm run preview
 npm run test:e2e     # di terminal lain; butuh: npx playwright install chromium
+
+# Menguji situs live (jaringan luar tidak diblokir, uji khusus offline dilewati)
+BASE_URL=https://titikair.netlify.app ALLOW_NETWORK=1 npm run test:e2e
 ```
 
 `tests/e2e.mjs` menelusuri 93 pemeriksaan: intro, beranda, peta (filter, kawasan, batas provinsi, pencarian, simbologi, keadaan kosong), laporan sampai `TA-033`, pelacakan, verifikasi admin yang mengubah penanda, konsistensi angka antarhalaman, rute, dan tampilan ponsel. Jaringan luar diblokir selama uji untuk memastikan aplikasi tetap berfungsi tanpa ubin peta dan foto.

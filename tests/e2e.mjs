@@ -12,14 +12,16 @@ const DATA = new URL('../src/data/locations.json', import.meta.url).href
 const results = []
 const ok = (name, cond, info = '') => { results.push({ name, pass: !!cond, info }); console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`) }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox'] })
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox'], proxy: process.env.HTTPS_PROXY && !BASE.includes('localhost') ? { server: process.env.HTTPS_PROXY } : undefined })
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true })
 const page = await ctx.newPage()
 const errors = []
 page.on('pageerror', (e) => errors.push('pageerror @' + page.url() + ': ' + e.message + ' ' + (e.stack||'').split('\n').slice(1,4).join(' ')))
 page.on('console', (m) => { if (m.type() === 'error' && !/ERR_|Failed to load resource|net::/.test(m.text())) errors.push('console: ' + m.text()) })
 // Blokir jaringan luar (tile, foto) agar cepat; aplikasi harus tetap berfungsi.
-await page.route(/^https?:\/\/(?!localhost)/, (r) => r.abort())
+// Hanya untuk uji lokal; untuk situs live jalankan dengan ALLOW_NETWORK=1 (lewat proxy, intersepsi permintaan tidak andal).
+const OFFSITE = new RegExp('^https?://(?!' + new URL(BASE).host.replace(/\./g, '\\.') + ')')
+if (!process.env.ALLOW_NETWORK) await page.route(OFFSITE, (r) => r.abort())
 
 // 1. Beranda
 await page.goto(BASE + '/')
@@ -233,7 +235,7 @@ await page.selectOption('#f-prov', 'Papua')
 await page.waitForTimeout(500)
 ok('Keadaan kosong: provinsi tanpa laporan diberi penjelasan dan ajakan', await page.isVisible('text=Belum ada laporan di Papua') && await page.isVisible('a:has-text("Laporkan dari wilayah ini")'))
 await page.click('aside button:has-text("Atur ulang")')
-ok('Peta: pesan peta dasar gagal dimuat tampil saat offline', await page.isVisible('text=Peta dasar tidak dapat dimuat').catch(() => false))
+if (!process.env.ALLOW_NETWORK) ok('Peta: pesan peta dasar gagal dimuat tampil saat offline', await page.isVisible('text=Peta dasar tidak dapat dimuat').catch(() => false))
 
 // 3. Lapor (3 langkah: lokasi, kondisi air, cerita dan kirim)
 await page.goto(BASE + '/lapor')
@@ -412,7 +414,7 @@ await page.goto(BASE + '/tentang#metodologi'); await page.waitForTimeout(800); a
 const m = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, storageState: await ctx.storageState() })
 await m.addInitScript(() => sessionStorage.setItem('titikair:intro-seen', '1'))
 const mp = await m.newPage()
-await mp.route(/^https?:\/\/(?!localhost)/, (r) => r.abort())
+if (!process.env.ALLOW_NETWORK) await mp.route(OFFSITE, (r) => r.abort())
 mp.on('pageerror', (e) => errors.push('mobile pageerror: ' + e.message))
 await mp.goto(BASE + '/')
 await mp.waitForSelector('h1')
