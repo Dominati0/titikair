@@ -1,0 +1,110 @@
+[
+  {
+    "id": "IN-001",
+    "name": "Perpipaan gravitasi Kambata Lulu",
+    "locationId": "TA-005",
+    "problem": "Debit mata air menurun dan warga harus antre sejak dini hari. Sebagian rumah tangga memakai air sungai yang keruh.",
+    "solution": "Penangkap mata air baru, pipa gravitasi 2,4 km, dan tiga keran umum yang dikelola kelompok pengguna air desa.",
+    "beneficiaries": 1520,
+    "fundingTarget": 285000000,
+    "fundingRaised": 285000000,
+    "status": "completed",
+    "partner": "Kelompok Pengelola Air Desa (simulasi)",
+    "milestones": [
+      { "label": "Survei mata air dan musyawarah desa", "date": "2026-02-02", "done": true },
+      { "label": "Pembangunan penangkap mata air", "date": "2026-03-10", "done": true },
+      { "label": "Pemasangan pipa dan keran umum", "date": "2026-03-21", "done": true },
+      { "label": "Pelatihan perawatan oleh warga", "date": "2026-03-25", "done": true }
+    ],
+    "updatedAt": "2026-03-25"
+  },
+  {
+    "id": "IN-002",
+    "name": "Pompa tenaga surya Fatu Naen",
+    "locationId": "TA-002",
+    "problem": "Mata air terdekat berada di lembah sekitar 3 km. Warga, sebagian besar perempuan dan anak, berjalan kaki membawa jeriken.",
+    "solution": "Pompa air tenaga surya dari lembah ke reservoir di permukiman, dengan iuran perawatan yang disepakati warga.",
+    "beneficiaries": 1240,
+    "fundingTarget": 420000000,
+    "fundingRaised": 263000000,
+    "status": "in_progress",
+    "partner": "Mitra LSM air bersih (simulasi)",
+    "milestones": [
+      { "label": "Musyawarah desa dan kesepakatan lokasi reservoir", "date": "2026-02-20", "done": true },
+      { "label": "Uji debit dan kualitas air", "date": "2026-03-14", "done": true },
+      { "label": "Pengadaan panel surya dan pompa", "date": "2026-06-30", "done": true },
+      { "label": "Pembangunan reservoir", "date": "2026-12-15", "done": false },
+      { "label": "Uji coba dan serah terima ke warga", "date": "2027-01-31", "done": false }
+    ],
+    "updatedAt": "2026-11-02"
+  },
+  {
+    "id": "IN-003",
+    "name": "Revitalisasi sumur bor Oe Seli",
+    "locationId": "TA-010",
+    "problem": "Sumur bor desa berhenti berproduksi saat kemarau dan air tanah dangkal terasa payau.",
+    "solution": "Pendalaman sumur bor, penggantian pompa, dan penampungan komunal 20.000 liter.",
+    "beneficiaries": 720,
+    "fundingTarget": 190000000,
+    "fundingRaised": 58000000,
+    "status": "in_progress",
+    "partner": "Pemerintah desa dan relawan kampus (simulasi)",
+    "milestones": [
+      { "label": "Survei geolistrik", "date": "2026-06-12", "done": true },
+      { "label": "Pendalaman sumur bor", "date": "2026-12-20", "done": false },
+      { "label": "Pembangunan penampungan komunal", "date": "2027-02-10", "done": false }
+    ],
+    "updatedAt": "2026-10-28"
+  },
+  {
+    "id": "IN-004",
+    "name": "Penampungan air hujan Sumber Rejo",
+    "locationId": "TA-022",
+    "problem": "Muka air tanah turun saat kemarau sehingga warga mengambil air di desa tetangga.",
+    "solution": "Tangki penampungan air hujan untuk 120 rumah dan pelatihan perawatan talang serta saringan.",
+    "beneficiaries": 640,
+    "fundingTarget": 150000000,
+    "fundingRaised": 0,
+    "status": "planned",
+    "partner": "Belum ditentukan",
+    "milestones": [
+      { "label": "Pendataan rumah tangga penerima", "date": "2026-12-05", "done": false },
+      { "label": "Penggalangan dana", "date": "2027-01-15", "done": false }
+    ],
+    "updatedAt": "2026-10-01"
+  },
+  {
+    "id": "IN-005",
+    "name": "Unit pengolahan air gambut Pangkoh Hilir",
+    "locationId": "TA-030",
+    "problem": "Air gambut asam dan berwarna cokelat menjadi satu-satunya sumber air warga.",
+    "solution": "Unit pengolahan air gambut skala desa (netralisasi, koagulasi, filtrasi) yang dioperasikan kader desa.",
+    "beneficiaries": 870,
+    "fundingTarget": 340000000,
+    "fundingRaised": 41000000,
+    "status": "planned",
+    "partner": "Mitra riset universitas (simulasi)",
+    "milestones": [
+      { "label": "Uji laboratorium kualitas air", "date": "2026-11-20", "done": true },
+      { "label": "Desain unit pengolahan", "date": "2027-01-10", "done": false }
+    ],
+    "updatedAt": "2026-11-20"
+  },
+  {
+    "id": "IN-006",
+    "name": "Distribusi dan penampungan Paranggupito",
+    "locationId": "TA-020",
+    "problem": "Wilayah karst dengan sedikit air permukaan; warga bergantung pada air hujan dan droping air.",
+    "solution": "Penambahan bak penampung komunal dan jadwal distribusi air terkoordinasi selama kemarau.",
+    "beneficiaries": 1720,
+    "fundingTarget": 230000000,
+    "fundingRaised": 96000000,
+    "status": "in_progress",
+    "partner": "Karang taruna dan pemerintah desa (simulasi)",
+    "milestones": [
+      { "label": "Pemetaan titik bak penampung", "date": "2026-09-10", "done": true },
+      { "label": "Pembangunan 4 bak penampung", "date": "2026-12-30", "done": false }
+    ],
+    "updatedAt": "2026-11-15"
+  }
+]

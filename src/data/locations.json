@@ -1,0 +1,1343 @@
+[
+  {
+    "id": "TA-001",
+    "name": "Desa Oe Mnanu",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Kupang",
+    "latitude": -9.968,
+    "longitude": 123.912,
+    "severity": "high",
+    "verificationStatus": "verified",
+    "affectedPopulation": 860,
+    "primaryCause": "drought",
+    "waterSource": "well",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 3,
+      "distance": 2,
+      "quality": 1,
+      "population": 1,
+      "frequency": 3,
+      "infrastructure": 2
+    },
+    "description": "Sumur gali warga mengering sejak awal kemarau. Warga membeli air tangki untuk kebutuhan minum dan memasak.",
+    "reportDate": "2026-01-14",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-01-14",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-01-16",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-01-20",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-002",
+    "name": "Desa Fatu Naen",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Timor Tengah Selatan",
+    "latitude": -9.792,
+    "longitude": 124.341,
+    "severity": "high",
+    "verificationStatus": "assistance_planning",
+    "affectedPopulation": 1240,
+    "primaryCause": "distance",
+    "waterSource": "spring",
+    "primaryProblem": "access",
+    "assessment": {
+      "availability": 2,
+      "distance": 3,
+      "quality": 1,
+      "population": 2,
+      "frequency": 2,
+      "infrastructure": 3
+    },
+    "description": "Mata air terdekat berada di lembah sekitar 3 km. Pengambilan air dilakukan berjalan kaki dengan jeriken.",
+    "reportDate": "2026-01-28",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-01-28",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-01-30",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-02-03",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      },
+      {
+        "status": "assistance_planning",
+        "date": "2026-02-17",
+        "note": "Masuk daftar perencanaan bantuan bersama mitra."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-003",
+    "name": "Desa Lele Bota",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Timor Tengah Utara",
+    "latitude": -9.512,
+    "longitude": 124.402,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 540,
+    "primaryCause": "infrastructure",
+    "waterSource": "piped",
+    "primaryProblem": "reliability",
+    "assessment": {
+      "availability": 2,
+      "distance": 1,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 3
+    },
+    "description": "Jaringan pipa desa rusak akibat longsor. Air hanya mengalir dua kali seminggu.",
+    "reportDate": "2026-02-09",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-02-09",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-02-11",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-02-15",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-004",
+    "name": "Desa Haliwen Atas",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Belu",
+    "latitude": -9.142,
+    "longitude": 124.958,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 410,
+    "primaryCause": "drought",
+    "waterSource": "rainwater",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 3,
+      "distance": 2,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Penampungan air hujan tidak cukup menampung kebutuhan saat kemarau panjang.",
+    "reportDate": "2026-02-22",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-02-22",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-02-24",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-02-28",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-005",
+    "name": "Desa Kambata Lulu",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Sumba Timur",
+    "latitude": -9.861,
+    "longitude": 120.392,
+    "severity": "high",
+    "verificationStatus": "completed",
+    "affectedPopulation": 1520,
+    "primaryCause": "drought",
+    "waterSource": "spring",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 3,
+      "distance": 3,
+      "quality": 2,
+      "population": 2,
+      "frequency": 3,
+      "infrastructure": 3
+    },
+    "description": "Debit mata air turun drastis. Warga antre sejak dini hari dan sebagian memakai air sungai yang keruh.",
+    "reportDate": "2026-01-08",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-01-08",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-01-10",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-01-14",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      },
+      {
+        "status": "assistance_planning",
+        "date": "2026-01-28",
+        "note": "Masuk daftar perencanaan bantuan bersama mitra."
+      },
+      {
+        "status": "completed",
+        "date": "2026-03-24",
+        "note": "Intervensi selesai dan dipantau berkala."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-006",
+    "name": "Desa Wee Rame",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Sumba Barat Daya",
+    "latitude": -9.548,
+    "longitude": 119.214,
+    "severity": "high",
+    "verificationStatus": "verified",
+    "affectedPopulation": 930,
+    "primaryCause": "distance",
+    "waterSource": "well",
+    "primaryProblem": "access",
+    "assessment": {
+      "availability": 2,
+      "distance": 3,
+      "quality": 2,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Satu sumur komunal melayani beberapa dusun dengan jarak tempuh lebih dari 2 km.",
+    "reportDate": "2026-03-05",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-03-05",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-03-07",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-03-11",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-007",
+    "name": "Desa Lewo Ara",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Flores Timur",
+    "latitude": -8.402,
+    "longitude": 122.879,
+    "severity": "medium",
+    "verificationStatus": "under_review",
+    "affectedPopulation": 380,
+    "primaryCause": "contamination",
+    "waterSource": "well",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 3,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 2
+    },
+    "description": "Air sumur terasa payau dan berbau setelah intrusi air laut. Warga mengeluhkan gangguan pencernaan.",
+    "reportDate": "2026-10-18",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-10-18",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-10-20",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-008",
+    "name": "Desa Mola Pura",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Alor",
+    "latitude": -8.248,
+    "longitude": 124.661,
+    "severity": "medium",
+    "verificationStatus": "pending",
+    "affectedPopulation": 290,
+    "primaryCause": "infrastructure",
+    "waterSource": "rainwater",
+    "primaryProblem": "reliability",
+    "assessment": {
+      "availability": 2,
+      "distance": 2,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 3
+    },
+    "description": "Bak penampung desa retak dan belum diperbaiki. Laporan baru dari warga, belum ditinjau.",
+    "reportDate": "2026-11-19",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-11-19",
+        "note": "Laporan diterima dari warga."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-009",
+    "name": "Desa Golo Rentu",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Manggarai Timur",
+    "latitude": -8.705,
+    "longitude": 120.612,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 670,
+    "primaryCause": "distance",
+    "waterSource": "river",
+    "primaryProblem": "access",
+    "assessment": {
+      "availability": 1,
+      "distance": 3,
+      "quality": 2,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 2
+    },
+    "description": "Warga mengambil air dari sungai di kaki bukit. Jalur curam dan licin saat hujan.",
+    "reportDate": "2026-04-11",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-04-11",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-04-13",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-04-17",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-010",
+    "name": "Desa Oe Seli",
+    "province": "Nusa Tenggara Timur",
+    "regency": "Rote Ndao",
+    "latitude": -10.752,
+    "longitude": 123.148,
+    "severity": "high",
+    "verificationStatus": "assistance_planning",
+    "affectedPopulation": 720,
+    "primaryCause": "drought",
+    "waterSource": "well",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 3,
+      "distance": 2,
+      "quality": 2,
+      "population": 1,
+      "frequency": 3,
+      "infrastructure": 2
+    },
+    "description": "Sumur bor desa berhenti berproduksi saat kemarau. Air tanah dangkal terasa payau.",
+    "reportDate": "2026-05-02",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-05-02",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-05-04",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-05-08",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      },
+      {
+        "status": "assistance_planning",
+        "date": "2026-05-22",
+        "note": "Masuk daftar perencanaan bantuan bersama mitra."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-011",
+    "name": "Desa Sukadana Timur",
+    "province": "Nusa Tenggara Barat",
+    "regency": "Lombok Timur",
+    "latitude": -8.74,
+    "longitude": 116.542,
+    "severity": "high",
+    "verificationStatus": "verified",
+    "affectedPopulation": 1980,
+    "primaryCause": "drought",
+    "waterSource": "well",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 2,
+      "distance": 2,
+      "quality": 1,
+      "population": 2,
+      "frequency": 3,
+      "infrastructure": 2
+    },
+    "description": "Wilayah selatan Lombok Timur mengalami kemarau panjang. Distribusi air bersih dari pemerintah belum rutin.",
+    "reportDate": "2026-06-03",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-06-03",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-06-05",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-06-09",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-012",
+    "name": "Desa Mertak Lauk",
+    "province": "Nusa Tenggara Barat",
+    "regency": "Lombok Tengah",
+    "latitude": -8.821,
+    "longitude": 116.302,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 760,
+    "primaryCause": "drought",
+    "waterSource": "tanker",
+    "primaryProblem": "cost",
+    "assessment": {
+      "availability": 2,
+      "distance": 2,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Warga membeli air tangki dengan biaya yang memberatkan rumah tangga berpenghasilan rendah.",
+    "reportDate": "2026-06-21",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-06-21",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-06-23",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-06-27",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-013",
+    "name": "Desa Doro Wela",
+    "province": "Nusa Tenggara Barat",
+    "regency": "Bima",
+    "latitude": -8.552,
+    "longitude": 118.602,
+    "severity": "medium",
+    "verificationStatus": "under_review",
+    "affectedPopulation": 1130,
+    "primaryCause": "infrastructure",
+    "waterSource": "piped",
+    "primaryProblem": "reliability",
+    "assessment": {
+      "availability": 2,
+      "distance": 1,
+      "quality": 1,
+      "population": 2,
+      "frequency": 2,
+      "infrastructure": 3
+    },
+    "description": "Pompa air desa rusak dan suku cadang belum tersedia.",
+    "reportDate": "2026-10-30",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-10-30",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-11-01",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-014",
+    "name": "Desa Kempo Baru",
+    "province": "Nusa Tenggara Barat",
+    "regency": "Dompu",
+    "latitude": -8.602,
+    "longitude": 118.348,
+    "severity": "low",
+    "verificationStatus": "verified",
+    "affectedPopulation": 470,
+    "primaryCause": "drought",
+    "waterSource": "spring",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 1,
+      "distance": 2,
+      "quality": 0,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 1
+    },
+    "description": "Debit mata air menurun pada puncak kemarau, namun masih ada sumber alternatif.",
+    "reportDate": "2026-07-09",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-07-09",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-07-11",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-07-15",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-015",
+    "name": "Desa Labu Sawo",
+    "province": "Nusa Tenggara Barat",
+    "regency": "Sumbawa",
+    "latitude": -8.648,
+    "longitude": 117.296,
+    "severity": "low",
+    "verificationStatus": "rejected",
+    "affectedPopulation": 320,
+    "primaryCause": "other",
+    "waterSource": "borewell",
+    "primaryProblem": "cost",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 1,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 1
+    },
+    "description": "Laporan duplikat dari lokasi yang sama dengan laporan sebelumnya.",
+    "reportDate": "2026-08-12",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-08-12",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-08-14",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "rejected",
+        "date": "2026-08-17",
+        "note": "Laporan duplikat dari lokasi yang sama dengan laporan sebelumnya."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-016",
+    "name": "Desa Cikedung Lor",
+    "province": "Jawa Barat",
+    "regency": "Indramayu",
+    "latitude": -6.452,
+    "longitude": 108.198,
+    "severity": "high",
+    "verificationStatus": "verified",
+    "affectedPopulation": 2650,
+    "primaryCause": "contamination",
+    "waterSource": "river",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 3,
+      "population": 3,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Air saluran irigasi yang dipakai warga tercemar limbah. Sumur dangkal keruh dan berbau.",
+    "reportDate": "2026-07-24",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-07-24",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-07-26",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-07-30",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-017",
+    "name": "Desa Pakisjaya Hilir",
+    "province": "Jawa Barat",
+    "regency": "Karawang",
+    "latitude": -6.088,
+    "longitude": 107.402,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 1460,
+    "primaryCause": "contamination",
+    "waterSource": "well",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 1,
+      "distance": 0,
+      "quality": 2,
+      "population": 2,
+      "frequency": 1,
+      "infrastructure": 1
+    },
+    "description": "Air sumur di pesisir mulai asin. Sebagian warga sudah beralih ke air isi ulang.",
+    "reportDate": "2026-08-04",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-08-04",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-08-06",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-08-10",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-018",
+    "name": "Desa Mekarsari Kidul",
+    "province": "Jawa Barat",
+    "regency": "Garut",
+    "latitude": -7.502,
+    "longitude": 107.802,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 540,
+    "primaryCause": "drought",
+    "waterSource": "spring",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 2,
+      "distance": 2,
+      "quality": 0,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 1
+    },
+    "description": "Mata air desa menyusut saat kemarau. Air masih tersedia dalam jumlah terbatas.",
+    "reportDate": "2026-08-19",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-08-19",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-08-21",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-08-25",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-019",
+    "name": "Desa Sindangbarang Wetan",
+    "province": "Jawa Barat",
+    "regency": "Cianjur",
+    "latitude": -7.262,
+    "longitude": 107.112,
+    "severity": "low",
+    "verificationStatus": "pending",
+    "affectedPopulation": 380,
+    "primaryCause": "infrastructure",
+    "waterSource": "piped",
+    "primaryProblem": "reliability",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 0,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 2
+    },
+    "description": "Pipa transmisi dari mata air bocor di beberapa titik. Laporan baru, menunggu verifikasi.",
+    "reportDate": "2026-11-22",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-11-22",
+        "note": "Laporan diterima dari warga."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-020",
+    "name": "Desa Paranggupito Kidul",
+    "province": "Jawa Tengah",
+    "regency": "Wonogiri",
+    "latitude": -8.012,
+    "longitude": 110.948,
+    "severity": "high",
+    "verificationStatus": "verified",
+    "affectedPopulation": 1720,
+    "primaryCause": "drought",
+    "waterSource": "rainwater",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 3,
+      "distance": 2,
+      "quality": 1,
+      "population": 2,
+      "frequency": 3,
+      "infrastructure": 2
+    },
+    "description": "Wilayah karst dengan sedikit air permukaan. Warga bergantung pada penampungan air hujan dan droping air.",
+    "reportDate": "2026-08-28",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-08-28",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-08-30",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-09-03",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-021",
+    "name": "Desa Tawangharjo Kulon",
+    "province": "Jawa Tengah",
+    "regency": "Grobogan",
+    "latitude": -7.102,
+    "longitude": 110.952,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 980,
+    "primaryCause": "drought",
+    "waterSource": "well",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 2,
+      "distance": 1,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 1
+    },
+    "description": "Sumur warga mengering pada bulan Agustus hingga Oktober.",
+    "reportDate": "2026-09-06",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-09-06",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-09-08",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-09-12",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-022",
+    "name": "Desa Sumber Rejo",
+    "province": "Jawa Tengah",
+    "regency": "Rembang",
+    "latitude": -6.792,
+    "longitude": 111.448,
+    "severity": "medium",
+    "verificationStatus": "assistance_planning",
+    "affectedPopulation": 640,
+    "primaryCause": "drought",
+    "waterSource": "well",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 2,
+      "distance": 2,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Kemarau menurunkan muka air tanah. Warga mengambil air di desa tetangga.",
+    "reportDate": "2026-09-15",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-09-15",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-09-17",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-09-21",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      },
+      {
+        "status": "assistance_planning",
+        "date": "2026-10-05",
+        "note": "Masuk daftar perencanaan bantuan bersama mitra."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-023",
+    "name": "Desa Jepon Wetan",
+    "province": "Jawa Tengah",
+    "regency": "Blora",
+    "latitude": -7.048,
+    "longitude": 111.498,
+    "severity": "low",
+    "verificationStatus": "verified",
+    "affectedPopulation": 450,
+    "primaryCause": "distance",
+    "waterSource": "well",
+    "primaryProblem": "access",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 1,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 1
+    },
+    "description": "Sumur yang masih berair hanya ada di satu dusun, sekitar 1 km dari permukiman utama.",
+    "reportDate": "2026-09-27",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-09-27",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-09-29",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-10-03",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-024",
+    "name": "Desa Sukolilo Lor",
+    "province": "Jawa Tengah",
+    "regency": "Pati",
+    "latitude": -6.902,
+    "longitude": 110.998,
+    "severity": "medium",
+    "verificationStatus": "under_review",
+    "affectedPopulation": 820,
+    "primaryCause": "other",
+    "waterSource": "well",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 2,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 1
+    },
+    "description": "Air sumur keruh setelah banjir. Perlu uji kualitas air untuk memastikan kelayakan.",
+    "reportDate": "2026-11-04",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-11-04",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-11-06",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-025",
+    "name": "Desa Bontomate",
+    "province": "Sulawesi Selatan",
+    "regency": "Jeneponto",
+    "latitude": -5.622,
+    "longitude": 119.748,
+    "severity": "high",
+    "verificationStatus": "verified",
+    "affectedPopulation": 1340,
+    "primaryCause": "drought",
+    "waterSource": "well",
+    "primaryProblem": "scarcity",
+    "assessment": {
+      "availability": 3,
+      "distance": 2,
+      "quality": 1,
+      "population": 2,
+      "frequency": 3,
+      "infrastructure": 2
+    },
+    "description": "Lahan kering dengan curah hujan rendah. Sumur gali tidak berair selama kemarau.",
+    "reportDate": "2026-09-30",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-09-30",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-10-02",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-10-06",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-026",
+    "name": "Desa Laikang Baru",
+    "province": "Sulawesi Selatan",
+    "regency": "Takalar",
+    "latitude": -5.452,
+    "longitude": 119.502,
+    "severity": "low",
+    "verificationStatus": "verified",
+    "affectedPopulation": 610,
+    "primaryCause": "contamination",
+    "waterSource": "well",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 1,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 1
+    },
+    "description": "Air sumur dekat tambak terasa payau. Warga membeli air galon untuk minum.",
+    "reportDate": "2026-10-07",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-10-07",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-10-09",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-10-13",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-027",
+    "name": "Desa Bontosikuyu",
+    "province": "Sulawesi Selatan",
+    "regency": "Kepulauan Selayar",
+    "latitude": -6.198,
+    "longitude": 120.482,
+    "severity": "medium",
+    "verificationStatus": "pending",
+    "affectedPopulation": 520,
+    "primaryCause": "infrastructure",
+    "waterSource": "rainwater",
+    "primaryProblem": "reliability",
+    "assessment": {
+      "availability": 2,
+      "distance": 1,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Penampungan air hujan komunal bocor. Menunggu peninjauan admin.",
+    "reportDate": "2026-11-12",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-11-12",
+        "note": "Laporan diterima dari warga."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-028",
+    "name": "Desa Kahu Tengah",
+    "province": "Sulawesi Selatan",
+    "regency": "Bone",
+    "latitude": -4.702,
+    "longitude": 120.198,
+    "severity": "low",
+    "verificationStatus": "rejected",
+    "affectedPopulation": 290,
+    "primaryCause": "other",
+    "waterSource": "spring",
+    "primaryProblem": "reliability",
+    "assessment": {
+      "availability": 1,
+      "distance": 0,
+      "quality": 0,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 1
+    },
+    "description": "Koordinat laporan tidak sesuai dengan lokasi desa yang disebutkan; pelapor diminta mengirim ulang.",
+    "reportDate": "2026-10-21",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-10-21",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-10-23",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "rejected",
+        "date": "2026-10-26",
+        "note": "Koordinat laporan tidak sesuai dengan lokasi desa yang disebutkan; pelapor diminta mengirim ulang."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-029",
+    "name": "Desa Sungai Kakap Hulu",
+    "province": "Kalimantan Barat",
+    "regency": "Kubu Raya",
+    "latitude": -0.402,
+    "longitude": 109.498,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 1180,
+    "primaryCause": "contamination",
+    "waterSource": "river",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 3,
+      "population": 2,
+      "frequency": 1,
+      "infrastructure": 2
+    },
+    "description": "Air sungai bergambut berwarna cokelat dan asam. Warga tidak memiliki unit pengolahan air.",
+    "reportDate": "2026-10-11",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-10-11",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-10-13",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-10-17",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-030",
+    "name": "Desa Pangkoh Hilir",
+    "province": "Kalimantan Tengah",
+    "regency": "Pulang Pisau",
+    "latitude": -2.802,
+    "longitude": 114.098,
+    "severity": "medium",
+    "verificationStatus": "verified",
+    "affectedPopulation": 870,
+    "primaryCause": "contamination",
+    "waterSource": "river",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 2,
+      "distance": 1,
+      "quality": 3,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Air gambut asam menjadi satu-satunya sumber. Saat kemarau sungai surut dan kebakaran lahan memperburuk kualitas.",
+    "reportDate": "2026-10-25",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-10-25",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-10-27",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      },
+      {
+        "status": "verified",
+        "date": "2026-10-31",
+        "note": "Laporan terverifikasi melalui konfirmasi lapangan."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-031",
+    "name": "Desa Haruyan Seberang",
+    "province": "Kalimantan Selatan",
+    "regency": "Hulu Sungai Tengah",
+    "latitude": -2.602,
+    "longitude": 115.248,
+    "severity": "medium",
+    "verificationStatus": "pending",
+    "affectedPopulation": 430,
+    "primaryCause": "infrastructure",
+    "waterSource": "piped",
+    "primaryProblem": "reliability",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 1,
+      "population": 1,
+      "frequency": 2,
+      "infrastructure": 2
+    },
+    "description": "Air PDAM sering mati selama beberapa hari. Laporan baru masuk.",
+    "reportDate": "2026-11-24",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-11-24",
+        "note": "Laporan diterima dari warga."
+      }
+    ],
+    "source": "sample"
+  },
+  {
+    "id": "TA-032",
+    "name": "Desa Muara Kaman Ulu",
+    "province": "Kalimantan Timur",
+    "regency": "Kutai Kartanegara",
+    "latitude": -0.452,
+    "longitude": 116.998,
+    "severity": "medium",
+    "verificationStatus": "under_review",
+    "affectedPopulation": 690,
+    "primaryCause": "contamination",
+    "waterSource": "river",
+    "primaryProblem": "quality",
+    "assessment": {
+      "availability": 1,
+      "distance": 1,
+      "quality": 2,
+      "population": 1,
+      "frequency": 1,
+      "infrastructure": 2
+    },
+    "description": "Sungai keruh akibat sedimentasi. Warga meminta uji kualitas air.",
+    "reportDate": "2026-11-09",
+    "photos": [],
+    "history": [
+      {
+        "status": "pending",
+        "date": "2026-11-09",
+        "note": "Laporan diterima dari warga."
+      },
+      {
+        "status": "under_review",
+        "date": "2026-11-11",
+        "note": "Admin mulai meninjau bukti dan koordinat."
+      }
+    ],
+    "source": "sample"
+  }
+]
