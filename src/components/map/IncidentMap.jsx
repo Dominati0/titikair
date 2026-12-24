@@ -9,6 +9,7 @@ import { isVerified } from '../../lib/selectors'
 import { SEVERITY, STATUS, INDONESIA_CENTER } from '../../lib/constants'
 import { BASEMAPS, OVERLAYS } from './basemaps'
 import { playDrop, playRipple } from '../../lib/sound'
+import { escapeHtml } from '../../lib/security'
 
 // markerKind/symbolOf tinggal di lib/markerShapes (tanpa Leaflet); diekspor ulang di sini.
 export { markerKind, symbolOf }
@@ -75,7 +76,7 @@ function Markers({ records, selectedId, onSelect, clustering, symbology }) {
           position={[r.latitude, r.longitude]}
           icon={recordIcon(kind, selected)}
           zIndexOffset={selected ? 1000 : Z_ORDER[kind]}
-          title={`${r.name}, ${r.regency}: ${lvl}, ${STATUS[r.verificationStatus].label.toLowerCase()}`}
+          title={`${r.name}, ${r.regency}: ${lvl}, ${(STATUS[r.verificationStatus] || STATUS.pending).label.toLowerCase()}`}
           keyboard
           eventHandlers={{ click: () => { playDrop(); onSelect?.(r.id) } }}
         />
@@ -151,7 +152,7 @@ function ProvinceLayer({ records, mode, highlight = [], onProvinceClick, dark })
   const onEach = (f, layer) => {
     const name = f.properties.name
     const c = counts[name]
-    layer.bindTooltip(`<strong>${name}</strong><br>${c ? `${c.total} laporan, ${c.verified} terverifikasi` : 'Belum ada laporan dalam filter ini'}`, { sticky: true, direction: 'top', className: 'ta-tip' })
+    layer.bindTooltip(`<strong>${escapeHtml(name)}</strong><br>${c ? `${c.total} laporan, ${c.verified} terverifikasi` : 'Belum ada laporan dalam filter ini'}`, { sticky: true, direction: 'top', className: 'ta-tip' })
     layer.on({
       click: () => onProvinceClick?.(name),
       mouseover: () => layer.setStyle({ weight: 2, opacity: 1 }),
@@ -185,7 +186,7 @@ function ScaleAndCursor({ showCursor }) {
 
 function AttributionPrefix() {
   const map = useMap()
-  useEffect(() => { map.attributionControl?.setPrefix('<a href="https://leafletjs.com">Leaflet</a>') }, [map])
+  useEffect(() => { map.attributionControl?.setPrefix('<a href="https://leafletjs.com" rel="noopener noreferrer">Leaflet</a>') }, [map])
   return null
 }
 

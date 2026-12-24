@@ -204,6 +204,7 @@ Paket gratis Netlify menerima 100 kiriman form per bulan. Di luar Netlify (mis. 
 ```bash
 npm run lint         # ESLint, harus bersih
 npm run check:data   # konsistensi data simulasi: tingkat vs penilaian, urutan riwayat, tanggal, relasi inisiatif
+npm run check:security  # sanitasi localStorage, URL foto, dan escaping HTML
 npm run build && npm run preview
 npm run test:e2e     # di terminal lain; butuh: npx playwright install chromium
 
@@ -216,10 +217,12 @@ BASE_URL=https://titikair.netlify.app ALLOW_NETWORK=1 npm run test:e2e
 ## Keamanan
 
 - Tidak ada kunci API, token, atau kredensial di repositori. Ubin Esri dan foto Unsplash dipakai tanpa kunci.
-- **Login admin adalah demo**: kata sandi `titikair-demo` sengaja ditampilkan di layar masuk dan berada di kode klien. Login ini hanya membuka tampilan admin atas data di browser pengunjung sendiri; tidak ada data server yang dilindungi olehnya. Jangan dipakai untuk data nyata sebelum migrasi ke Supabase Auth.
+- **Login admin adalah demo**: kata sandi `titikair-demo` sengaja ditampilkan di layar masuk dan berada di kode klien. Login ini hanya membuka tampilan admin atas data di browser pengunjung sendiri; tidak ada data server yang dilindungi olehnya. Jangan dipakai untuk data nyata sebelum migrasi ke Supabase Auth. Sesi demo kedaluwarsa setelah 8 jam, dan lima kata sandi salah mengunci formulir selama 60 detik.
+- Data di `localStorage` disanitasi saat dimuat dan disimpan: kolom dibatasi panjangnya, koordinat dicek, dan foto hanya diterima sebagai data URL gambar raster (JPEG/PNG/WebP/GIF). URL `javascript:` atau `data:text/html` tidak dirender.
+- Unggahan foto menolak SVG dan memeriksa magic bytes sebelum dikompres di kanvas.
 - Kontak pelapor tidak ditampilkan di peta publik.
 - `npm audit`: 0 kerentanan (React Router diperbarui ke 7.18 untuk menutup advisori open redirect dan ReDoS).
-- Header keamanan dasar lewat `public/_headers` dan `netlify.toml`.
+- Header keamanan lewat `public/_headers`, `netlify.toml`, dan server `vite preview`: CSP, HSTS (Netlify), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, dan `Cross-Origin-Opener-Policy`.
 
 ## Sumber data
 

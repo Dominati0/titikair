@@ -6,14 +6,18 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Keamanan dasar. Aplikasi memakai HashRouter, jadi tidak perlu aturan redirect SPA.
+# Keamanan. Aplikasi memakai HashRouter, jadi tidak perlu aturan redirect SPA.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com https://server.arcgisonline.com https://*.arcgisonline.com; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/assets/*"

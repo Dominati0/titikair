@@ -13,6 +13,7 @@ import { CAUSES, PROBLEMS, WATER_SOURCES, INDONESIA_BOUNDS } from '../../lib/con
 import { fmtCoord, fmtDate, fmtNumber } from '../../lib/format'
 import { isUnverified, isVerified } from '../../lib/selectors'
 import { playChime } from '../../lib/sound'
+import { LIMITS, photoSrc } from '../../lib/security'
 
 const VIEWS = [
   { key: 'antrean', label: 'Perlu ditinjau', test: isUnverified },
@@ -82,7 +83,11 @@ function ReviewPanel({ record, onClose }) {
           <h3 className="text-xs font-semibold">Bukti</h3>
           {record.photos?.length ? (
             <div className="mt-2 grid grid-cols-3 gap-2">
-              {record.photos.map((p, i) => <a key={i} href={p.src} target="_blank" rel="noreferrer"><img src={p.src} alt={`Bukti ${i + 1}`} className="aspect-square w-full rounded-sm border border-line object-cover" /></a>)}
+              {record.photos.map((p, i) => {
+                const src = photoSrc(p)
+                if (!src) return null
+                return <a key={i} href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={`Bukti ${i + 1}`} className="aspect-square w-full rounded-sm border border-line object-cover" /></a>
+              })}
             </div>
           ) : (
             <p className="mt-2 flex items-center gap-2 text-xs text-ink-faint"><ImageOff className="h-4 w-4" aria-hidden /> Tidak ada foto. Pertimbangkan konfirmasi lewat kontak pelapor atau perangkat desa.</p>
@@ -109,7 +114,7 @@ function ReviewPanel({ record, onClose }) {
 
         <section>
           <label htmlFor="catatan" className="text-xs font-semibold">Catatan untuk riwayat</label>
-          <textarea id="catatan" rows={2} className="field mt-1.5 text-sm" placeholder="Misal: dikonfirmasi oleh kepala dusun lewat telepon" value={note} onChange={(e) => { setNote(e.target.value); setNoteErr('') }} aria-invalid={noteErr ? 'true' : undefined} />
+          <textarea id="catatan" rows={2} maxLength={LIMITS.note} className="field mt-1.5 text-sm" placeholder="Misal: dikonfirmasi oleh kepala dusun lewat telepon" value={note} onChange={(e) => { setNote(e.target.value); setNoteErr('') }} aria-invalid={noteErr ? 'true' : undefined} />
           {noteErr && <p className="mt-1 text-xs font-medium text-danger">{noteErr}</p>}
         </section>
 

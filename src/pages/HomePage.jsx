@@ -18,6 +18,7 @@ import { getStats, isVerified, isVisibleOnMap } from '../lib/selectors'
 import { SEVERITY, STATUS, PROVINCES } from '../lib/constants'
 import { fmtDate, fmtNumber } from '../lib/format'
 import { useCountUp } from '../lib/useCountUp'
+import { photoSrc } from '../lib/security'
 import { shouldPlayIntro, onIntroDone } from '../lib/intro'
 
 // true setelah intro selesai (atau langsung bila intro tidak diputar).
@@ -143,7 +144,8 @@ function Figures({ locations, visible, stats }) {
 const STATUS_OPTIONS = ['pending', 'under_review', 'verified', 'assistance_planning', 'completed']
 
 function ReportThumb({ r }) {
-  if (r.photos?.length) return <img src={r.photos[0]} alt="" className="h-full w-full object-cover" />
+  const src = photoSrc(r.photos?.[0])
+  if (src) return <img src={src} alt="" className="h-full w-full object-cover" />
   return <Locator lat={r.latitude} lng={r.longitude} span={70} className="h-full w-full bg-raised" />
 }
 
@@ -188,7 +190,7 @@ function Selected({ r, onClose }) {
         <div className="py-3"><dt className="text-xs text-ink-faint">Dilaporkan</dt><dd className="mt-0.5 text-ink">{fmtDate(r.reportDate)}</dd></div>
         <div className="py-3"><dt className="text-xs text-ink-faint">Warga terdampak</dt><dd className="tnum mt-0.5 text-ink">{fmtNumber(r.affectedPopulation)} jiwa</dd></div>
       </dl>
-      {r.photos?.length > 0 && <img src={r.photos[0]} alt={`Foto bukti dari pelapor untuk ${r.name}`} className="mt-4 aspect-[4/3] w-full rounded-sm object-cover" />}
+      {photoSrc(r.photos?.[0]) && <img src={photoSrc(r.photos[0])} alt={`Foto bukti dari pelapor untuk ${r.name}`} className="mt-4 aspect-[4/3] w-full rounded-sm object-cover" />}
       <Link to={`/peta?lokasi=${r.id}`} className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
         Buka penilaian lengkap <ArrowUpRight className="h-4 w-4" aria-hidden />
       </Link>

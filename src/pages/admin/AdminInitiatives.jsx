@@ -9,6 +9,7 @@ import { InitiativeStatus } from '../InitiativesPage'
 import { INITIATIVE_STATUS } from '../../lib/constants'
 import { isVerified } from '../../lib/selectors'
 import { fmtNumber, fmtRupiahCompact, todayISO } from '../../lib/format'
+import { LIMITS } from '../../lib/security'
 
 const BLANK = { name: '', locationId: '', problem: '', solution: '', beneficiaries: '', fundingTarget: '', fundingRaised: 0, status: 'planned', partner: '', milestones: [] }
 
@@ -37,13 +38,13 @@ function InitiativeForm({ initial, onSave, onCancel }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Nama inisiatif" required error={errors.name} className="sm:col-span-2">{(p) => <input {...p} className="field" value={f.name} onChange={(e) => set({ name: e.target.value })} />}</Field>
+        <Field label="Nama inisiatif" required error={errors.name} className="sm:col-span-2">{(p) => <input {...p} className="field" maxLength={LIMITS.initiativeName} value={f.name} onChange={(e) => set({ name: e.target.value })} />}</Field>
         <Field label="Lokasi" required error={errors.locationId}>{(p) => <select {...p} className="field" value={f.locationId} onChange={(e) => set({ locationId: e.target.value })}><option value="">Pilih lokasi terverifikasi</option>{options.map((l) => <option key={l.id} value={l.id}>{l.id}, {l.name}</option>)}</select>}</Field>
         <Field label="Status proyek">{(p) => <select {...p} className="field" value={f.status} onChange={(e) => set({ status: e.target.value })}>{Object.entries(INITIATIVE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>}</Field>
-        <Field label="Masalah" required error={errors.problem} className="sm:col-span-2">{(p) => <textarea {...p} rows={2} className="field" value={f.problem} onChange={(e) => set({ problem: e.target.value })} />}</Field>
-        <Field label="Solusi yang diusulkan" required error={errors.solution} className="sm:col-span-2">{(p) => <textarea {...p} rows={2} className="field" value={f.solution} onChange={(e) => set({ solution: e.target.value })} />}</Field>
+        <Field label="Masalah" required error={errors.problem} className="sm:col-span-2">{(p) => <textarea {...p} rows={2} maxLength={LIMITS.initiativeText} className="field" value={f.problem} onChange={(e) => set({ problem: e.target.value })} />}</Field>
+        <Field label="Solusi yang diusulkan" required error={errors.solution} className="sm:col-span-2">{(p) => <textarea {...p} rows={2} maxLength={LIMITS.initiativeText} className="field" value={f.solution} onChange={(e) => set({ solution: e.target.value })} />}</Field>
         <Field label="Penerima manfaat (jiwa)" required error={errors.beneficiaries}>{(p) => <input {...p} type="number" min="1" className="field tnum" value={f.beneficiaries} onChange={(e) => set({ beneficiaries: e.target.value })} />}</Field>
-        <Field label="Mitra">{(p) => <input {...p} className="field" value={f.partner} onChange={(e) => set({ partner: e.target.value })} />}</Field>
+        <Field label="Mitra">{(p) => <input {...p} className="field" maxLength={LIMITS.partner} value={f.partner} onChange={(e) => set({ partner: e.target.value })} />}</Field>
         <Field label="Target dana (Rp)" required error={errors.fundingTarget} hint="Ilustrasi, tanpa pembayaran nyata">{(p) => <input {...p} type="number" min="0" step="1000000" className="field tnum" value={f.fundingTarget} onChange={(e) => set({ fundingTarget: e.target.value })} />}</Field>
         <Field label="Dana terkumpul (Rp)" error={errors.fundingRaised}>{(p) => <input {...p} type="number" min="0" step="1000000" className="field tnum" value={f.fundingRaised} onChange={(e) => set({ fundingRaised: e.target.value })} />}</Field>
       </div>
@@ -59,7 +60,7 @@ function InitiativeForm({ initial, onSave, onCancel }) {
           ))}
         </ul>
         <div className="mt-2 flex gap-2">
-          <input aria-label="Tahap baru" className="field" placeholder="Tambah tahap, misal: Uji kualitas air" value={ms} onChange={(e) => setMs(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addMs() } }} />
+          <input aria-label="Tahap baru" className="field" maxLength={LIMITS.milestone} placeholder="Tambah tahap, misal: Uji kualitas air" value={ms} onChange={(e) => setMs(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addMs() } }} />
           <Button variant="secondary" icon={Plus} onClick={addMs}>Tambah</Button>
         </div>
       </div>

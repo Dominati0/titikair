@@ -4,29 +4,32 @@
 // ganti `repository` di bawah. Komponen UI tidak perlu diubah.
 import seedLocations from '../data/locations.json'
 import seedInitiatives from '../data/initiatives.json'
+import { LIMITS, sanitizeStore } from '../lib/security'
 
 const KEY = 'titikair:data:v1'
 
-const seed = () => ({
+const seed = () => sanitizeStore({
   locations: structuredClone(seedLocations),
   initiatives: structuredClone(seedInitiatives),
-})
+}, { locations: [], initiatives: [] })
 
 export const localRepository = {
   load() {
     try {
       const raw = localStorage.getItem(KEY)
       if (!raw) return seed()
+      if (raw.length > LIMITS.storeBytes) return seed()
       const parsed = JSON.parse(raw)
-      if (!Array.isArray(parsed.locations) || !Array.isArray(parsed.initiatives)) return seed()
-      return parsed
+      return sanitizeStore(parsed, seed())
     } catch {
       return seed()
     }
   },
   save(state) {
     // Melempar error bila kuota penyimpanan penuh; ditangani oleh pemanggil.
-    localStorage.setItem(KEY, JSON.stringify({ locations: state.locations, initiatives: state.initiatives }))
+    const clean = sanitizeStore(state, null)
+    if (!clean) throw new Error('Data tidak valid')
+    localStorage.setItem(KEY, JSON.stringify({ locations: clean.locations, initiatives: clean.initiatives }))
   },
   reset() {
     try { localStorage.removeItem(KEY) } catch { /* abaikan */ }

@@ -37,7 +37,7 @@ export function PhotoCredit({ photo, className = '', inverse = true }) {
   if (!photo) return null
   if (photo.local) return <span className={`text-2xs ${inverse ? 'text-ink/60' : 'text-ink-faint'} ${className}`}>Foto: {photo.credit}</span>
   return (
-    <a href={photo.href} target="_blank" rel="noreferrer" className={`text-2xs underline-offset-2 hover:underline ${inverse ? 'text-ink/60 hover:text-ink' : 'text-ink-faint hover:text-ink'} ${className}`}>
+    <a href={photo.href} target="_blank" rel="noopener noreferrer" className={`text-2xs underline-offset-2 hover:underline ${inverse ? 'text-ink/60 hover:text-ink' : 'text-ink-faint hover:text-ink'} ${className}`}>
       Foto: {photo.credit} / Unsplash
     </a>
   )

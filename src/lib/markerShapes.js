@@ -39,12 +39,13 @@ const STATUS_SHAPES = {
 }
 
 // kind: 'low' | 'medium' | 'high' | 'pending' | salah satu kelas status 'st_*'
-export const kindColor = (kind) => (STATUS_CLASSES[kind] ? STATUS_CLASSES[kind].color : kind === 'pending' ? PENDING_COLOR : SEVERITY[kind].color)
+export const kindColor = (kind) => (Object.prototype.hasOwnProperty.call(STATUS_CLASSES, kind) ? STATUS_CLASSES[kind].color : kind === 'pending' ? PENDING_COLOR : (SEVERITY[kind]?.color || PENDING_COLOR))
 
 export function glyphInner(kind) {
-  if (STATUS_SHAPES[kind]) return STATUS_SHAPES[kind]()
+  if (Object.prototype.hasOwnProperty.call(STATUS_SHAPES, kind)) return STATUS_SHAPES[kind]()
   if (kind === 'pending') return SHAPES.pending()
-  const s = SEVERITY[kind]
+  const s = Object.prototype.hasOwnProperty.call(SEVERITY, kind) ? SEVERITY[kind] : null
+  if (!s || !SHAPES[s.shape]) return SHAPES.pending()
   return SHAPES[s.shape](s.color)
 }
 

@@ -4,12 +4,14 @@
 // ada di kode. Di luar Netlify (mis. localhost) kiriman gagal dan laporan tetap tersimpan lokal.
 import { CAUSES, PROBLEMS, SEVERITY, WATER_SOURCES } from './constants'
 import { PARAMETERS } from './assessment'
+import { isSafeImageSrc, photoSrc } from './security'
 
 export const FORM_NAME = 'laporan'
 
 function dataUrlToBlob(dataUrl) {
+  if (!isSafeImageSrc(dataUrl)) throw new Error('Foto tidak valid')
   const [head, body] = dataUrl.split(',')
-  const mime = head.match(/data:(.*?);/)?.[1] || 'image/jpeg'
+  const mime = head.match(/data:(image\/(?:jpeg|jpg|png|webp|gif));/i)?.[1] || 'image/jpeg'
   const bin = atob(body)
   const bytes = new Uint8Array(bin.length)
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
@@ -43,8 +45,8 @@ export async function sendReportToTeam(record, { timeoutMs = 15000 } = {}) {
   }
   Object.entries(fields).forEach(([k, v]) => fd.append(k, v))
   ;(record.photos || []).slice(0, 4).forEach((ph, i) => {
-    const src = typeof ph === 'string' ? ph : ph?.src
-    if (src?.startsWith('data:')) fd.append(`foto_${i + 1}`, dataUrlToBlob(src), `${record.id}-foto-${i + 1}.jpg`)
+    const src = photoSrc(ph)
+    if (src) fd.append(`foto_${i + 1}`, dataUrlToBlob(src), `${record.id}-foto-${i + 1}.jpg`)
   })
   const ctrl = new AbortController()
   const t = setTimeout(() => ctrl.abort(), timeoutMs)
