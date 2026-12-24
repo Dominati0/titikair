@@ -3,6 +3,7 @@ import { repository } from './repository'
 import { assess } from '../lib/assessment'
 import { STATUS } from '../lib/constants'
 import { todayISO } from '../lib/format'
+import { LIMITS, clampText, consumeRateLimit, inIndonesia, sanitizeInitiative, sanitizeLocation, sanitizePhoto } from '../lib/security'
 
 const DataContext = createContext(null)
 
@@ -56,15 +57,21 @@ export function DataProvider({ children }) {
   // Laporan warga selalu masuk sebagai "pending". Tingkat keparahan dihitung
   // dari kerangka penilaian sebagai nilai indikatif sampai admin memutuskan.
   const submitReport = useCallback(async (form) => {
+    const limited = consumeRateLimit('lapor', { max: 5, windowMs: 10 * 60 * 1000 })
+    if (!limited.ok) {
+      const err = new Error('Terlalu banyak laporan dari perangkat ini. Coba lagi beberapa menit lagi.')
+      err.code = 'rate'
+      throw err
+    }
     await new Promise((r) => setTimeout(r, 900))
     const id = nextId(stateRef.current.locations, 'TA')
     const { level } = assess(form.assessment)
     const date = todayISO()
-    const record = {
+    const record = sanitizeLocation({
       id,
-      name: form.name.trim(),
+      name: clampText(form.name, LIMITS.name),
       province: form.province,
-      regency: form.regency.trim(),
+      regency: clampText(form.regency, LIMITS.regency),
       latitude: Number(form.latitude),
       longitude: Number(form.longitude),
       severity: level,
@@ -74,13 +81,16 @@ export function DataProvider({ children }) {
       waterSource: form.waterSource,
       primaryProblem: form.primaryProblem,
       assessment: form.assessment,
-      description: form.description.trim(),
+      description: clampText(form.description, LIMITS.description),
       reportDate: date,
-      photos: form.photos,
-      video: form.video || null,
-      reporter: form.reporter?.trim() || null,
+      photos: (form.photos || []).map(sanitizePhoto).filter(Boolean).slice(0, LIMITS.photos),
+      video: null,
+      reporter: form.reporter ? clampText(form.reporter, LIMITS.reporter) : null,
       history: [{ status: 'pending', date, note: STATUS.pending.long + '. Laporan diterima dari warga.' }],
       source: 'community',
+    })
+    if (!record || !inIndonesia(record.latitude, record.longitude) || record.name.length < 3 || record.description.length < 20) {
+      throw new Error('Laporan belum lengkap atau tidak valid.')
     }
     // Tes penyimpanan lebih dulu supaya pelapor tahu bila gagal (misal foto terlalu besar).
     repository.save({ ...stateRef.current, locations: [...stateRef.current.locations, record] })
@@ -91,7 +101,7 @@ export function DataProvider({ children }) {
   const addLocation = useCallback((data) => {
     const id = nextId(stateRef.current.locations, 'TA')
     const date = todayISO()
-    const record = {
+    const record = sanitizeLocation({
       photos: [],
       ...data,
       id,
@@ -101,22 +111,32 @@ export function DataProvider({ children }) {
         { status: 'verified', date, note: 'Lokasi ditambahkan langsung oleh admin dari hasil survei lapangan.' },
       ],
       source: 'admin',
-    }
+    })
+    if (!record) throw new Error('Lokasi tidak valid.')
     dispatch({ type: 'addLocation', payload: record })
     return id
   }, [])
 
-  const updateLocation = useCallback((id, patch) => dispatch({ type: 'updateLocation', id, patch }), [])
+  const updateLocation = useCallback((id, patch) => {
+    const rec = stateRef.current.locations.find((r) => r.id === id)
+    if (!rec) return
+    const next = sanitizeLocation({ ...rec, ...patch, id: rec.id })
+    if (!next) return
+    dispatch({ type: 'updateLocation', id, patch: next })
+  }, [])
 
   const setStatus = useCallback((id, status, note, patch = {}) => {
     const rec = stateRef.current.locations.find((r) => r.id === id)
-    if (!rec) return
-    const entry = { status, date: todayISO(), note: note || STATUS[status].long }
-    dispatch({ type: 'updateLocation', id, patch: { ...patch, verificationStatus: status, history: [...rec.history, entry] } })
+    if (!rec || !STATUS[status]) return
+    const entry = { status, date: todayISO(), note: clampText(note || STATUS[status].long, LIMITS.note) }
+    const next = sanitizeLocation({ ...rec, ...patch, id: rec.id, verificationStatus: status, history: [...rec.history, entry] })
+    if (!next) return
+    dispatch({ type: 'updateLocation', id, patch: next })
   }, [])
 
   const saveInitiative = useCallback((data) => {
-    const payload = { ...data, id: data.id || nextId(stateRef.current.initiatives, 'IN'), updatedAt: todayISO() }
+    const payload = sanitizeInitiative({ ...data, id: data.id || nextId(stateRef.current.initiatives, 'IN'), updatedAt: todayISO() })
+    if (!payload) throw new Error('Inisiatif tidak valid.')
     dispatch({ type: 'upsertInitiative', payload })
     return payload.id
   }, [])

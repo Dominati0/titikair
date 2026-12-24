@@ -18,6 +18,7 @@ import { compressImage } from '../lib/image'
 import { playChime } from '../lib/sound'
 import { loadProvinces, provinceAt } from '../lib/geo'
 import { sendReportToTeam } from '../lib/notify'
+import { LIMITS, photoSrc, sanitizeMyReports } from '../lib/security'
 
 const MY_REPORTS = 'titikair:laporan-saya'
 const STEPS = ['Lokasi', 'Kondisi air', 'Cerita dan kirim']
@@ -224,8 +225,8 @@ function ReportForm({ onDone }) {
     if (list.length > room) setPhotoMsg(`Maksimal ${MAX_PHOTOS} foto. ${list.length - room} foto tidak ditambahkan.`)
     const accepted = []
     for (const file of list.slice(0, room)) {
-      if (!file.type.startsWith('image/')) { setPhotoMsg(`${file.name} bukan file gambar.`); continue }
-      if (file.size > 10 * 1024 * 1024) { setPhotoMsg(`${file.name} lebih dari 10 MB.`); continue }
+      if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') { setPhotoMsg(`${file.name} bukan file gambar.`); continue }
+      if (file.size > LIMITS.photoBytes) { setPhotoMsg(`${file.name} lebih dari 10 MB.`); continue }
       try { accepted.push(await compressImage(file)) } catch (e) { setPhotoMsg(e.message) }
     }
     setF((x) => ({ ...x, photos: [...x.photos, ...accepted] }))
@@ -247,13 +248,13 @@ function ReportForm({ onDone }) {
       }
       const id = await submitReport(payload)
       try {
-        const mine = JSON.parse(localStorage.getItem(MY_REPORTS) || '[]')
-        localStorage.setItem(MY_REPORTS, JSON.stringify([id, ...mine.filter((x) => x !== id)].slice(0, 10)))
+        const mine = sanitizeMyReports(localStorage.getItem(MY_REPORTS) || '[]')
+        localStorage.setItem(MY_REPORTS, JSON.stringify([id, ...mine.filter((x) => x !== id)].slice(0, LIMITS.myReports)))
       } catch { /* abaikan */ }
       playChime()
       onDone(id, { ...payload, id, severity: assess(fullAssessment).level })
-    } catch {
-      setSubmitError('Laporan belum terkirim karena penyimpanan browser penuh. Hapus satu atau dua foto lalu kirim lagi.')
+    } catch (err) {
+      setSubmitError(err?.code === 'rate' ? err.message : 'Laporan belum terkirim karena penyimpanan browser penuh. Hapus satu atau dua foto lalu kirim lagi.')
     } finally {
       setSubmitting(false)
     }
@@ -285,7 +286,7 @@ function ReportForm({ onDone }) {
                 {geoNote && <p className="mt-1.5 text-xs font-medium text-[#7A5310]" role="status">{geoNote}</p>}
               </div>
               <Field label="Nama desa, dusun, atau wilayah" required error={errors.name} hint="Contoh: Dusun Wairita, Desa Nanga">
-                {(p) => <input {...p} className="field" value={f.name} onChange={(e) => set({ name: e.target.value })} autoComplete="off" />}
+                {(p) => <input {...p} className="field" maxLength={LIMITS.name} value={f.name} onChange={(e) => set({ name: e.target.value })} autoComplete="off" />}
               </Field>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Provinsi" required error={errors.province}>
@@ -299,7 +300,7 @@ function ReportForm({ onDone }) {
                 <Field label="Kabupaten/kota" required error={errors.regency}>
                   {(p) => (
                     <>
-                      <input {...p} className="field" list="daftar-kabupaten" value={f.regency} onChange={(e) => { set({ regency: e.target.value }); regencyTyped.current = !!e.target.value }} autoComplete="off" />
+                      <input {...p} className="field" maxLength={LIMITS.regency} list="daftar-kabupaten" value={f.regency} onChange={(e) => { set({ regency: e.target.value }); regencyTyped.current = !!e.target.value }} autoComplete="off" />
                       <datalist id="daftar-kabupaten">{regencyOptions.map((r) => <option key={r} value={r} />)}</datalist>
                     </>
                   )}
@@ -328,7 +329,7 @@ function ReportForm({ onDone }) {
               <Field label="Ceritakan kondisinya" required error={errors.description} hint="Sejak kapan, siapa yang paling terdampak, apa yang sudah dicoba warga.">
                 {(p) => (
                   <>
-                    <textarea {...p} rows={5} maxLength={1200} className="field resize-y" value={f.description} onChange={(e) => set({ description: e.target.value })} />
+                    <textarea {...p} rows={5} maxLength={LIMITS.description} className="field resize-y" value={f.description} onChange={(e) => set({ description: e.target.value })} />
                     <p className={`mt-1 text-right text-2xs tnum ${storyLen >= MIN_STORY ? 'text-ink-faint' : 'text-ink-soft'}`}>{storyLen < MIN_STORY ? `${MIN_STORY - storyLen} karakter lagi` : `${storyLen} karakter`}</p>
                   </>
                 )}
@@ -338,7 +339,7 @@ function ReportForm({ onDone }) {
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
                   {f.photos.map((ph, i) => (
                     <div key={i} className="relative overflow-hidden rounded-sm border border-line">
-                      <img src={ph.src} alt={`Foto bukti ${i + 1}`} className="aspect-square w-full object-cover" />
+                      {photoSrc(ph) ? <img src={photoSrc(ph)} alt={`Foto bukti ${i + 1}`} className="aspect-square w-full object-cover" /> : null}
                       <button type="button" onClick={() => set({ photos: f.photos.filter((_, j) => j !== i) })} className="absolute right-1 top-1 grid h-8 w-8 place-items-center rounded bg-ivory/95 text-danger shadow-float" aria-label={`Hapus foto ${i + 1}`}>
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -348,7 +349,7 @@ function ReportForm({ onDone }) {
                     <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-sm border border-dashed border-ink/25 bg-ivory text-xs font-medium text-ink-soft hover:border-forest hover:text-ink focus-within:ring-2 focus-within:ring-forest/30">
                       <ImagePlus className="h-5 w-5" aria-hidden />
                       Tambah foto
-                      <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { addPhotos(e.target.files); e.target.value = '' }} />
+                      <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple className="sr-only" onChange={(e) => { addPhotos(e.target.files); e.target.value = '' }} />
                     </label>
                   )}
                 </div>
@@ -356,7 +357,7 @@ function ReportForm({ onDone }) {
                 <p className="mt-1.5 text-xs text-ink-faint">Foto dikecilkan otomatis. Hindari memotret wajah warga tanpa izin.</p>
               </div>
               <Field label="Kontak pelapor" hint="Opsional. Nomor atau email agar admin dapat mengonfirmasi. Tidak pernah ditampilkan di peta publik.">
-                {(p) => <input {...p} className="field" value={f.reporter} onChange={(e) => set({ reporter: e.target.value })} autoComplete="email" />}
+                {(p) => <input {...p} className="field" maxLength={LIMITS.reporter} value={f.reporter} onChange={(e) => set({ reporter: e.target.value })} autoComplete="email" />}
               </Field>
 
               <div className="rounded-sm border border-line bg-ivory">
@@ -483,7 +484,7 @@ function Tracker({ initialId }) {
   const [q, setQ] = useState(initialId || '')
   const [result, setResult] = useState(null)
   const mine = useMemo(() => {
-    try { return JSON.parse(localStorage.getItem(MY_REPORTS) || '[]').map((id) => locations.find((r) => r.id === id)).filter(Boolean) } catch { return [] }
+    try { return sanitizeMyReports(localStorage.getItem(MY_REPORTS) || '[]').map((id) => locations.find((r) => r.id === id)).filter(Boolean) } catch { return [] }
   }, [locations])
   const find = (id) => {
     const key = normalizeId(id)

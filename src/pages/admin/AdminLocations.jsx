@@ -11,6 +11,7 @@ import AssessmentEditor from './AssessmentEditor'
 import { assess, populationBand } from '../../lib/assessment'
 import { CAUSES, PROBLEMS, PROVINCES, WATER_SOURCES, INDONESIA_BOUNDS } from '../../lib/constants'
 import { fmtCoord, fmtNumber } from '../../lib/format'
+import { LIMITS } from '../../lib/security'
 
 const BLANK = {
   name: '', province: '', regency: '', latitude: '', longitude: '', affectedPopulation: '',
@@ -42,9 +43,9 @@ function LocationForm({ initial, onSave, onCancel }) {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="Nama lokasi" required error={errors.name} className="sm:col-span-3">{(p) => <input {...p} className="field" value={f.name} onChange={(e) => set({ name: e.target.value })} />}</Field>
+        <Field label="Nama lokasi" required error={errors.name} className="sm:col-span-3">{(p) => <input {...p} className="field" maxLength={LIMITS.name} value={f.name} onChange={(e) => set({ name: e.target.value })} />}</Field>
         <Field label="Provinsi" required error={errors.province}>{(p) => <select {...p} className="field" value={f.province} onChange={(e) => set({ province: e.target.value })}><option value="">Pilih</option>{PROVINCES.map((x) => <option key={x}>{x}</option>)}</select>}</Field>
-        <Field label="Kabupaten/kota" required error={errors.regency}>{(p) => <input {...p} className="field" value={f.regency} onChange={(e) => set({ regency: e.target.value })} />}</Field>
+        <Field label="Kabupaten/kota" required error={errors.regency}>{(p) => <input {...p} className="field" maxLength={LIMITS.regency} value={f.regency} onChange={(e) => set({ regency: e.target.value })} />}</Field>
         <Field label="Warga terdampak" required error={errors.pop}>{(p) => <input {...p} type="number" min="1" className="field tnum" value={f.affectedPopulation} onChange={(e) => set({ affectedPopulation: e.target.value })} />}</Field>
         <Field label="Penyebab">{(p) => <select {...p} className="field" value={f.primaryCause} onChange={(e) => set({ primaryCause: e.target.value })}>{Object.entries(CAUSES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>}</Field>
         <Field label="Sumber air">{(p) => <select {...p} className="field" value={f.waterSource} onChange={(e) => set({ waterSource: e.target.value })}>{Object.entries(WATER_SOURCES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>}</Field>
@@ -63,7 +64,7 @@ function LocationForm({ initial, onSave, onCancel }) {
         <p className="mb-2 text-[0.8125rem] font-semibold">Penilaian dan klasifikasi</p>
         <AssessmentEditor assessment={f.assessment} population={f.affectedPopulation} severity={f.severity} onChange={(a) => set({ assessment: a, severity: initial?.id ? f.severity : assess({ ...a, population: populationBand(f.affectedPopulation) }).level })} onSeverity={(s) => set({ severity: s })} />
       </div>
-      <Field label="Deskripsi kondisi" required error={errors.description}>{(p) => <textarea {...p} rows={3} className="field" value={f.description} onChange={(e) => set({ description: e.target.value })} />}</Field>
+      <Field label="Deskripsi kondisi" required error={errors.description}>{(p) => <textarea {...p} rows={3} maxLength={LIMITS.description} className="field" value={f.description} onChange={(e) => set({ description: e.target.value })} />}</Field>
       <div className="flex justify-end gap-2 border-t border-line pt-4">
         <Button variant="ghost" onClick={onCancel}>Batal</Button>
         <Button onClick={save}>{initial?.id ? 'Simpan perubahan' : 'Tambah lokasi'}</Button>

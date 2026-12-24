@@ -11,6 +11,7 @@ import { fmtCoord, fmtDate, fmtNumber } from '../../lib/format'
 import { isVerified } from '../../lib/selectors'
 import { recommendIntervention } from '../../lib/recommend'
 import { PARAMETERS } from '../../lib/assessment'
+import { photoName, photoSrc } from '../../lib/security'
 
 const optionOf = (key, v) => PARAMETERS.find((p) => p.key === key)?.options[Number(v)] ?? '—'
 
@@ -113,11 +114,15 @@ export default function DetailPanel({ record, initiative, onClose, onFocus, onPr
         <Section title="Foto bukti">
           {record.photos?.length ? (
             <div className="grid grid-cols-2 gap-2">
-              {record.photos.map((p, i) => (
-                <a key={i} href={p.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-sm border border-line">
-                  <img src={p.src} alt={p.name || `Foto bukti ${i + 1}`} className="aspect-[4/3] w-full object-cover" />
+              {record.photos.map((p, i) => {
+                const src = photoSrc(p)
+                if (!src) return null
+                return (
+                <a key={i} href={src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-sm border border-line">
+                  <img src={src} alt={photoName(p, `Foto bukti ${i + 1}`)} className="aspect-[4/3] w-full object-cover" />
                 </a>
-              ))}
+                )
+              })}
             </div>
           ) : (
             <div className="flex items-center gap-3 rounded-sm border border-dashed border-ink/20 px-3 py-3 text-xs text-ink-faint">

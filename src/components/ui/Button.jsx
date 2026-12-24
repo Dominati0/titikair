@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
+import { isSafeHref } from '../../lib/security'
 
 const VARIANTS = {
   primary: 'bg-forest text-onaccent hover:bg-aqua-soft',
@@ -28,6 +29,6 @@ export default function Button({ to, href, variant = 'primary', size = 'md', loa
     </>
   )
   if (to) return <Link to={to} className={cls} {...rest}>{content}</Link>
-  if (href) return <a href={href} className={cls} {...rest}>{content}</a>
+  if (href) return isSafeHref(href) ? <a href={href} className={cls} rel={rest.target === '_blank' ? 'noopener noreferrer' : rest.rel} {...rest}>{content}</a> : null
   return <button type="button" className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>{content}</button>
 }
